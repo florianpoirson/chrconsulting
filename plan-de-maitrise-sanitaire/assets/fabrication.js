@@ -40,7 +40,7 @@ async function outils(cfg) {
 
 // → { fichiers: [{ name, blob, label, fmt, desc }], fiches, nom } ; etape(n, total, libellé) signale l'avancement
 export async function fabriquer({ reponses, modele, date, cfg = {}, etape = () => {} }) {
-  const total = 4;
+  const total = reponses && reponses.activite && reponses.activite.type === 'artisan' ? 3 : 4;
   etape(0, total, 'Chargement des outils de mise en page');
   const fonts = await outils(cfg);
   const data = derive(reponses, date || new Date());
@@ -56,6 +56,8 @@ export async function fabriquer({ reponses, modele, date, cfg = {}, etape = () =
   etape(3, total, 'Protocoles illustrés');
   const protos = protocols(asm);
   fichiers.push({ name: `Protocoles-${base}.pdf`, blob: await fabriquerAffiches(protos, data, (def) => window.pdfMake.createPdf(def).getBlob()), label: 'Protocoles illustrés', fmt: 'PDF', desc: 'Une affiche par protocole, à imprimer et à afficher en cuisine.' });
+  // Fabrication artisanale (produits secs) : pas d'enceinte froide, donc pas de relevés de températures
+  if (data.artisan) return { fichiers, fiches: asm.fiches.length, nom: data.nom };
   etape(4, total, 'Relevés de températures');
   const tableur = await buildReleves(window.ExcelJS, data).xlsx.writeBuffer();
   fichiers.push({ name: `Releves-temperatures-${base}.xlsx`, blob: new Blob([tableur], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), label: 'Relevés de températures', fmt: 'Excel', desc: 'Une feuille par semaine et par mois pour chaque enceinte froide, prête à imprimer (A4 paysage).' });
