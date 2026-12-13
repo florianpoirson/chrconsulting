@@ -1,6 +1,6 @@
 // Générateur de PMS – questionnaire en 7 étapes, récapitulatif et commande.
 // Les réponses sont gardées dans le navigateur (brouillon) jusqu'au paiement.
-import { ZONES, STOCKAGE, EQUIPEMENTS } from './engine/derive.js';
+import { ZONES, STOCKAGE, EQUIPEMENTS, ALLERGENES } from './engine/derive.js';
 
 const CFG = window.PMS_CONFIG || {};
 const KEY = 'chr_pms_brouillon_v1';
@@ -61,7 +61,8 @@ const CATEGORIES = [
 
 // ---------- schéma du questionnaire ----------
 const yes = (p) => !!get(p);
-const STEPS = [
+const artisan = () => get('activite.type') === 'artisan';
+const STEPS_RESTO = [
   { id: 'etab', title: 'Établissement', intro: 'Ces informations figurent sur la page de garde, les en-têtes et la fiche « Données de l’activité ».', fields: [
     { t: 'row', items: [{ p: 'etab.nom', l: 'Nom commercial', req: true, ph: 'Le Comptoir du Port' }, { p: 'etab.raison_sociale', l: 'Raison sociale', ph: 'SAS Les Saveurs du Port' }] },
     { p: 'etab.adresse', l: 'Adresse', req: true },
@@ -69,12 +70,12 @@ const STEPS = [
     { t: 'row', items: [{ p: 'etab.tel', l: 'Téléphone', type: 'tel' }, { p: 'etab.email', l: 'E-mail de l’établissement', type: 'email' }] },
     { t: 'row', items: [{ p: 'etab.site', l: 'Site internet' }, { p: 'etab.siret', l: 'SIRET', pat: '\\d{14}', hint: '14 chiffres' }] },
     { t: 'logo', p: 'etab.logo', l: 'Logo (facultatif)', hint: 'PNG ou JPEG. Il apparaît en page de garde.' },
-    { t: 'seg', p: 'activite.type', l: 'Type de restauration', opts: [['traditionnelle', 'Traditionnelle'], ['rapide', 'Rapide']] },
-    { t: 'checks', l: 'Modes de distribution', items: [['activite.sur_place', 'Sur place'], ['activite.emporter', 'À emporter'], ['activite.livraison', 'Livraison']] },
-    { p: 'activite.horaires', l: 'Jours et horaires d’ouverture', ph: 'du mardi au samedi, 12 h-14 h 30 et 19 h-22 h 30' },
-    { t: 'seg', p: 'activite.service', l: 'Service', opts: [['coupure', 'Avec coupure'], ['continu', 'Continu']] },
-    { t: 'row', items: [{ p: 'activite.couverts_midi', l: 'Couverts par jour – midi', type: 'number', w: 'sm' }, { p: 'activite.couverts_soir', l: 'Couverts par jour – soir', type: 'number', w: 'sm' }] },
-    { p: 'activite.pics', l: 'Pics d’activité (facultatif)', ph: 'week-ends d’été, groupes, événements' },
+    { t: 'seg', p: 'activite.type', l: 'Type d’activité', opts: [['traditionnelle', 'Restauration traditionnelle'], ['rapide', 'Restauration rapide'], ['artisan', 'Fabrication artisanale à domicile']], hint: 'Fabrication artisanale : produits secs ou de longue conservation (granola, biscuits secs, mélanges, épices…) préparés à domicile ou dans un petit local, puis vendus emballés avec une DDM.' },
+    { t: 'checks', l: 'Modes de distribution', show: () => !artisan(), items: [['activite.sur_place', 'Sur place'], ['activite.emporter', 'À emporter'], ['activite.livraison', 'Livraison']] },
+    { p: 'activite.horaires', l: 'Jours et horaires d’ouverture', show: () => !artisan(), ph: 'du mardi au samedi, 12 h-14 h 30 et 19 h-22 h 30' },
+    { t: 'seg', p: 'activite.service', l: 'Service', show: () => !artisan(), opts: [['coupure', 'Avec coupure'], ['continu', 'Continu']] },
+    { t: 'row', show: () => !artisan(), items: [{ p: 'activite.couverts_midi', l: 'Couverts par jour – midi', type: 'number', w: 'sm' }, { p: 'activite.couverts_soir', l: 'Couverts par jour – soir', type: 'number', w: 'sm' }] },
+    { p: 'activite.pics', l: 'Pics d’activité (facultatif)', show: () => !artisan(), ph: 'week-ends d’été, groupes, événements' },
   ] },
   { id: 'orga', title: 'Organisation et personnel', intro: 'Les responsables désignés apparaissent dans la gestion documentaire, la procédure TIAC et les fiches de suivi.', fields: [
     { t: 'h', l: 'Direction de l’établissement' },
@@ -135,6 +136,48 @@ const STEPS = [
   ] },
 ];
 
+// Fabrication artisanale à domicile : étape 1 commune, puis trois étapes propres (modèle 7x-artisan-*)
+const ALL = ALLERGENES.map(([k, l]) => [k, l.replace(/ \(.*\)$/, '')]);
+const STEPS_ARTISAN = [
+  STEPS_RESTO[0],
+  { id: 'art-activite', title: 'Exploitant et production', intro: 'Ces informations construisent la présentation de l’entreprise, la description du produit et la gestion documentaire.', block: () => get('art.conservation') === 'dlc' ? 'Ce générateur couvre les produits secs ou de longue conservation, vendus avec une DDM. Pour des produits périssables (à conserver au froid, vendus avec une DLC), contactez CHR Consulting pour un PMS sur mesure.' : '', fields: [
+    { t: 'h', l: 'Exploitant' },
+    { t: 'row', items: [{ p: 'direction.prenom', l: 'Prénom' }, { p: 'direction.nom', l: 'Nom', req: true }] },
+    { t: 'row', items: [{ p: 'direction.tel', l: 'Téléphone', type: 'tel' }, { p: 'direction.email', l: 'E-mail', type: 'email', req: true, hint: 'Les documents seront envoyés à cette adresse' }] },
+    { p: 'art.aides_noms', l: 'Autres personnes qui participent à la production (facultatif)', ph: 'Laissé vide : aucune' },
+    { t: 'h', l: 'Production' },
+    { t: 'seg', p: 'art.lieu', l: 'Lieu de fabrication', opts: [['domicile', 'Cuisine du domicile'], ['local', 'Local professionnel dédié']] },
+    { p: 'art.produits', l: 'Produits fabriqués', req: true, ph: 'granola aux fruits secs et aux graines' },
+    { p: 'art.composition', l: 'Composition, dans l’ordre de l’étiquette (facultatif)', ph: 'flocons d’avoine, purée de sésame, sirop d’érable, raisins secs…' },
+    { t: 'row', items: [{ p: 'art.unites', l: 'Quantité par fournée', ph: '8 sachets de 300 g' }, { p: 'art.rythme', l: 'Rythme de production', ph: 'environ 4 fournées par mois' }] },
+    { t: 'seg', p: 'art.conservation', l: 'Conservation du produit fini', opts: [['ddm', 'Température ambiante, DDM'], ['dlc', 'Au froid, DLC (périssable)']] },
+    { t: 'row', show: () => get('art.conservation') !== 'dlc', items: [{ p: 'art.ddm', l: 'Durée de la DDM', ph: '3 mois', w: 'sm' }, { p: 'art.delai_vente', l: 'Délai maximal avant vente (facultatif)', ph: '1 mois', w: 'sm' }] },
+    { t: 'checks', l: 'Ventes', cols: 2, items: [['art.ventes.particuliers', 'Aux particuliers (main propre, livraison)'], ['art.ventes.en_ligne', 'En ligne'], ['art.ventes.marches', 'Sur les marchés ou salons'], ['art.ventes.boutiques', 'À des boutiques ou revendeurs']] },
+    { t: 'h', l: 'Facultatif', sub: 'Formation en hygiène (recommandée, non obligatoire pour cette activité) et service de contrôle du département.' },
+    { t: 'row', items: [{ p: 'formation.nom', l: 'Personne formée' }, { p: 'formation.date', l: 'Date de la formation' }, { p: 'formation.organisme', l: 'Organisme' }] },
+    { t: 'row', items: [{ p: 'ddpp.nom', l: 'Service', ph: 'DDPP de votre département' }, { p: 'ddpp.adresse', l: 'Adresse' }, { p: 'ddpp.tel', l: 'Téléphone', type: 'tel' }] },
+  ] },
+  { id: 'art-ingredients', title: 'Ingrédients et allergènes', intro: 'Les allergènes et les traces construisent le chapitre « Allergènes », la mention « Peut contenir » et la description du produit.', fields: [
+    { t: 'checks', l: '', items: [['art.animal', 'La recette contient des ingrédients d’origine animale (miel, beurre, lait, œufs…)']] },
+    { p: 'art.animal_liste', l: 'Lesquels ?', ph: 'miel, beurre', show: () => yes('art.animal'), hint: 'L’activité doit alors être déclarée à la DDPP : le PMS l’indique.' },
+    { t: 'checks', l: 'Allergènes présents dans la recette', cols: 2, items: ALL.map(([k, l]) => [`allergenes.${k}`, l]) },
+    { t: 'checks', l: 'Traces possibles (rubrique « Peut contenir » des ingrédients, autres aliments du lieu de fabrication)', cols: 2, items: ALL.map(([k, l]) => [`traces.${k}`, l]) },
+    { t: 'rows', p: 'ingredients', l: 'Ingrédients (facultatif)', hint: 'Laissé vide, la liste est livrée à remplir.', cols: [['nom', 'Ingrédient'], ['quantite', 'Quantité'], ['produit', 'Produit, marque'], ['achat', 'Lieu d’achat'], ['allergenes', 'Allergènes'], ['traces', 'Traces']], add: 'Ajouter un ingrédient' },
+  ] },
+  { id: 'art-fabrication', title: 'Fabrication et stockage', intro: 'Dernière étape : elle décide des points critiques, des protocoles et des actions à mettre en place.', fields: [
+    { t: 'checks', l: 'Fabrication', items: [['art.cuisson', 'Les produits sont cuits au four']] },
+    { t: 'row', show: () => yes('art.cuisson'), items: [{ p: 'art.cuisson_temp', l: 'Température (°C)', type: 'number', w: 'sm', ph: '175' }, { p: 'art.cuisson_duree', l: 'Durée habituelle', w: 'sm', ph: '1 heure' }, { p: 'art.refroid_duree', l: 'Refroidissement avant emballage', w: 'sm', ph: '1 heure' }] },
+    { p: 'art.cuisson_critere', l: 'Critère de fin de cuisson', ph: 'doré de façon homogène, sec, sans partie humide', show: () => yes('art.cuisson') },
+    { t: 'checks', l: 'Équipement et organisation', items: [['art.thermometre', 'Thermomètre de four pour vérifier sa température'], ['art.materiel_reserve', 'Matériel réservé à la production (saladiers, ustensiles, balance)'], ['art.animaux', 'Animaux domestiques dans le logement']] },
+    { p: 'art.animaux_type', l: 'Lesquels ?', ph: 'chiens, chat', show: () => yes('art.animaux') },
+    { t: 'seg', p: 'art.stockage', l: 'Stockage des ingrédients et des produits finis', opts: [['placard', 'Placard réservé dans le logement'], ['local', 'Local de stockage dédié'], ['cave', 'Cave ou sous-sol']] },
+    { p: 'art.emballage', l: 'Emballage', ph: 'sachets kraft à fenêtre et fermeture zip' },
+    { t: 'checks', l: '', items: [['art.emballage_attestation', 'J’ai l’attestation de conformité au contact alimentaire de mes emballages']] },
+    { t: 'seg', p: 'eau', l: 'Approvisionnement en eau', opts: [['reseau', 'Réseau public'], ['privee', 'Puits ou forage privé']] },
+  ] },
+];
+const S = () => (artisan() ? STEPS_ARTISAN : STEPS_RESTO);
+
 // ---------- rendu des champs ----------
 function input(f) {
   const v = get(f.p) ?? '';
@@ -183,22 +226,23 @@ function field(f) {
 
 // ---------- navigation entre étapes ----------
 let step = 0;
-const TOTAL = STEPS.length + 1; // + récapitulatif
+const total = () => S().length + 1; // + récapitulatif
 const root = $('#q-root');
 const steps = $('#q-steps');
 
 function renderSteps() {
-  steps.innerHTML = [...STEPS.map((s) => s.title), 'Récapitulatif'].map((t, i) => `<button type="button" class="qs ${i === step ? 'on' : ''} ${i < step ? 'done' : ''}" data-go="${i}"><span>${i + 1}</span>${esc(t)}</button>`).join('');
-  $('#q-bar').style.width = `${((step + 1) / TOTAL) * 100}%`;
+  steps.innerHTML = [...S().map((s) => s.title), 'Récapitulatif'].map((t, i) => `<button type="button" class="qs ${i === step ? 'on' : ''} ${i < step ? 'done' : ''}" data-go="${i}"><span>${i + 1}</span>${esc(t)}</button>`).join('');
+  $('#q-bar').style.width = `${((step + 1) / total()) * 100}%`;
 }
 
 function render() {
   renderSteps();
-  if (step < STEPS.length) {
-    const s = STEPS[step];
-    root.innerHTML = `<div class="qhead"><span class="calc-step-label">Étape ${step + 1} sur ${TOTAL}</span><h3>${esc(s.title)}</h3><p>${esc(s.intro)}</p></div>
+  if (step < S().length) {
+    const s = S()[step];
+    root.innerHTML = `<div class="qhead"><span class="calc-step-label">Étape ${step + 1} sur ${total()}</span><h3>${esc(s.title)}</h3><p>${esc(s.intro)}</p></div>
       <form class="qform" novalidate>${s.fields.map(field).join('')}</form>
-      <div class="qnav">${step ? '<button type="button" class="qback" data-nav="-1">← Étape précédente</button>' : '<span></span>'}<button type="button" class="calc-wa" data-nav="1">${step === STEPS.length - 1 ? 'Voir le récapitulatif' : 'Étape suivante'} →</button></div>`;
+      ${s.block && s.block() ? `<div class="verdict orange" role="alert">${esc(s.block())}</div>` : ''}
+      <div class="qnav">${step ? '<button type="button" class="qback" data-nav="-1">← Étape précédente</button>' : '<span></span>'}<button type="button" class="calc-wa" data-nav="1">${step === S().length - 1 ? 'Voir le récapitulatif' : 'Étape suivante'} →</button></div>`;
   } else renderRecap();
 }
 
@@ -208,18 +252,37 @@ function validateStep() {
   form.querySelectorAll('.err').forEach((e) => e.classList.remove('err'));
   bad.forEach((i) => i.closest('.qf')?.classList.add('err'));
   if (bad.length) { bad[0].focus(); return false; }
+  const s = S()[step];
+  if (s && s.block && s.block()) return false;
   return true;
 }
 
 function go(n) {
-  if (n > step && step < STEPS.length && !validateStep()) return;
-  step = Math.max(0, Math.min(TOTAL - 1, n));
+  if (n > step && step < S().length && !validateStep()) return;
+  step = Math.max(0, Math.min(total() - 1, n));
   render();
   document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---------- récapitulatif ----------
+function contenusArtisan() {
+  const has = (p) => !!get(p);
+  const list = [
+    [true, 'Bonnes pratiques d’hygiène adaptées à la fabrication artisanale, plan HACCP avec ses points critiques, traçabilité, retrait et rappel'],
+    [true, 'Tableau des points à mettre en place, établi d’après vos réponses'],
+    [has('art.cuisson'), 'Cuisson et refroidissement : point critique, protocole illustré'],
+    [true, 'Allergènes : présents, traces possibles et mention « Peut contenir » à reprendre sur l’étiquette'],
+    [true, 'Étiquetage, DDM, numéro de lot et emballages au contact alimentaire'],
+    [has('art.animal'), 'Ingrédients d’origine animale : déclaration DDPP et relevé du réfrigérateur'],
+    [has('art.animaux'), 'Règles pour les animaux domestiques'],
+    [get('art.stockage') === 'cave', 'Stockage en cave : risques et mesures à prendre'],
+    [has('art.ventes.boutiques'), 'Livraisons aux revendeurs : traçabilité des lots'],
+  ];
+  return list.filter(([c]) => c).map(([, t]) => t);
+}
+
 function contenus() {
+  if (artisan()) return contenusArtisan();
   const has = (p) => !!get(p);
   const fr = has('methodes.friture') || has('equip.friteuse');
   const cellule = get('methodes.refroid') === 'cellule';
@@ -253,12 +316,12 @@ function renderRecap() {
   const email = R._email || (R.direction || {}).email || e.email || '';
   const zones = ZONES.filter(([k]) => get(`zones.${k}`)).length;
   const enc = STOCKAGE.reduce((a, [k]) => a + (Number(get(`stock.${k}.n`)) || 0), 0);
-  root.innerHTML = `<div class="qhead" id="recapitulatif"><span class="calc-step-label">Étape ${TOTAL} sur ${TOTAL}</span><h3>Récapitulatif</h3><p>Vérifiez les points clés : vous pouvez revenir sur n’importe quelle étape sans perdre vos réponses.</p></div>
+  root.innerHTML = `<div class="qhead" id="recapitulatif"><span class="calc-step-label">Étape ${total()} sur ${total()}</span><h3>Récapitulatif</h3><p>Vérifiez les points clés : vous pouvez revenir sur n’importe quelle étape sans perdre vos réponses.</p></div>
     <div class="recap">
       <div class="recap-card"><h4>${esc(e.nom || 'Établissement')}</h4><p>${esc([e.adresse, [e.cp, e.ville].filter(Boolean).join(' ')].filter(Boolean).join(', '))}</p>
-        <p>${esc(get('activite.type') === 'rapide' ? 'Restauration rapide' : 'Restauration traditionnelle')} · ${zones} zones · ${enc} équipements de stockage</p></div>
+        <p>${artisan() ? esc(`Fabrication artisanale · ${get('art.produits') || 'produits'}`) : `${esc(get('activite.type') === 'rapide' ? 'Restauration rapide' : 'Restauration traditionnelle')} · ${zones} zones · ${enc} équipements de stockage`}</p></div>
       <div class="recap-card"><h4>Votre PMS comprendra</h4><ul>${contenus().map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        <p class="recap-note">Plus les fiches d’enregistrement communes (réception, températures, nettoyage, maintenance, formation, déchets, eau, anomalies…), numérotées automatiquement, et le recueil de protocoles à afficher en cuisine.</p></div>
+        <p class="recap-note">${artisan() ? 'Plus les fiches d’enregistrement (registre des fournées, livraisons, ingrédients, nettoyage, stockage, non-conformités, réclamations, autocontrôle), numérotées automatiquement, et les protocoles illustrés à afficher. Pas de relevés de températures Excel : sans froid, ils sont sans objet.' : 'Plus les fiches d’enregistrement communes (réception, températures, nettoyage, maintenance, formation, déchets, eau, anomalies…), numérotées automatiquement, et le recueil de protocoles à afficher en cuisine.'}</p></div>
     </div>
     ${new URLSearchParams(location.search).get('paiement') === 'annule' ? '<div class="verdict orange">Le paiement a été interrompu : vos réponses sont conservées, vous pouvez reprendre ci-dessous.</div>' : ''}
     <form class="qform" id="q-order" novalidate>
@@ -298,8 +361,8 @@ async function commander(ev) {
   R._email = email; save();
   if (!$('#q-email').checkValidity() || !email) { err.textContent = 'Indiquez une adresse e-mail valide.'; return; }
   if (!$('#q-cgv').checked || (!codeAcces && !$('#q-retract').checked) || !$('#q-adapt').checked) { err.textContent = codeAcces ? 'Cochez les deux cases pour continuer.' : 'Cochez les trois cases pour continuer.'; return; }
-  for (let i = 0; i < STEPS.length; i++) {
-    const missing = STEPS[i].fields.flatMap((f) => (f.t === 'row' ? f.items : [f])).filter((f) => f.req && !String(get(f.p) ?? '').trim());
+  for (let i = 0; i < S().length; i++) {
+    const missing = S()[i].fields.flatMap((f) => (f.t === 'row' ? f.items : [f])).filter((f) => f.req && !String(get(f.p) ?? '').trim());
     if (missing.length) { err.innerHTML = `Information manquante à l’étape ${i + 1} : ${esc(missing.map((m) => m.l).join(', '))}. <button type="button" class="linkbtn" data-go="${i}">Compléter</button>`; return; }
   }
   if (CFG.essai) return essai();
@@ -394,7 +457,16 @@ root.addEventListener('change', async (ev) => {
 });
 root.addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
-  if (b.dataset.seg) { set(b.dataset.seg, b.dataset.v); render(); }
+  if (b.dataset.seg) {
+    set(b.dataset.seg, b.dataset.v);
+    // Premier passage en fabrication artisanale : valeurs par défaut de ses étapes
+    if (b.dataset.seg === 'activite.type' && b.dataset.v === 'artisan' && !R.art) {
+      R.art = { lieu: 'domicile', conservation: 'ddm', cuisson: true, refroid_duree: '1 heure', stockage: 'placard', ventes: { particuliers: true } };
+      if (!R.ingredients) R.ingredients = [{}, {}];
+      save();
+    }
+    render();
+  }
   else if (b.dataset.nav) go(step + Number(b.dataset.nav));
   else if (b.dataset.go) go(Number(b.dataset.go));
   else if (b.dataset.add) { const list = get(b.dataset.add) || []; list.push({}); set(b.dataset.add, list); render(); }
@@ -408,5 +480,5 @@ root.addEventListener('click', (ev) => {
 root.addEventListener('submit', (ev) => { if (ev.target.id === 'q-order') commander(ev); else ev.preventDefault(); });
 steps.addEventListener('click', (ev) => { const b = ev.target.closest('[data-go]'); if (b) { const n = +b.dataset.go; if (n <= step || validateStep()) go(n); } });
 
-if (new URLSearchParams(location.search).get('paiement') === 'annule') step = TOTAL - 1;
+if (new URLSearchParams(location.search).get('paiement') === 'annule') step = total() - 1;
 render();

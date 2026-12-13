@@ -31,7 +31,47 @@ export const EQUIPEMENTS = {
   machine_sous_vide: 'Machine sous vide', lave_vaisselle: 'Lave-vaisselle', armoire_chaude: 'Armoire de maintien en température',
 };
 
+// Les 14 allergènes à déclaration obligatoire (règlement (UE) n° 1169/2011, annexe II)
+export const ALLERGENES = [
+  ['gluten', 'Céréales contenant du gluten (blé, seigle, orge, avoine, épeautre…)', 'gluten'],
+  ['crustaces', 'Crustacés', 'crustacés'], ['oeufs', 'Œufs', 'œufs'], ['poissons', 'Poissons', 'poissons'],
+  ['arachide', 'Arachide', 'arachide'], ['soja', 'Soja', 'soja'], ['lait', 'Lait (y compris lactose)', 'lait'],
+  ['fruits_coque', 'Fruits à coque (amande, noisette, noix, cajou, pécan, pistache…)', 'fruits à coque'],
+  ['celeri', 'Céleri', 'céleri'], ['moutarde', 'Moutarde', 'moutarde'], ['sesame', 'Graines de sésame', 'sésame'],
+  ['sulfites', 'Anhydride sulfureux et sulfites (plus de 10 mg/kg)', 'sulfites'], ['lupin', 'Lupin', 'lupin'], ['mollusques', 'Mollusques', 'mollusques'],
+];
+const joinFr = (a) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} et ${a[a.length - 1]}`);
+
+// Fabrication artisanale à domicile (activite.type == 'artisan') : valeurs par défaut, listes et libellés du modèle 7x-artisan-*
+function deriveArtisan(d) {
+  const a = d.art = d.art || {};
+  a.cuisson = a.cuisson !== false && a.cuisson !== 'non';
+  a.cuisson_temp = nonEmpty(a.cuisson_temp) ? String(a.cuisson_temp).replace(/\s*°?\s*C?$/i, '') : null;
+  a.refroid_duree = a.refroid_duree || '1 heure';
+  a.ddm = a.ddm || null;
+  a.stockage = a.stockage || 'placard';
+  a.domicile = (a.lieu || 'domicile') === 'domicile';
+  d.exploitant = pers(d.direction) || d.etab.nom || null;
+  d.resp_hygiene = d.exploitant;
+  const al = d.allergenes || {}; const tr = d.traces || {};
+  d.allergenes_presents = ALLERGENES.filter(([k]) => al[k]).map(([k, label, court]) => ({ key: k, label, court }));
+  // Une trace déjà présente comme ingrédient n'est pas répétée ; pour les fruits à coque, on signale les « autres » fruits à coque
+  d.traces_liste = ALLERGENES.filter(([k]) => tr[k] && (!al[k] || k === 'fruits_coque'))
+    .map(([k, label, court]) => (al[k] ? { key: k, label: 'Autres fruits à coque', court: 'autres fruits à coque' } : { key: k, label, court }));
+  d.allergenes_courts = joinFr(d.allergenes_presents.map((x) => x.court));
+  d.traces_courtes = joinFr(d.traces_liste.map((x) => x.court));
+  d.ingredients = (d.ingredients || []).filter((i) => nonEmpty(i.nom) || nonEmpty(i.produit));
+  const v = a.ventes || {};
+  d.art_ventes = [v.particuliers && 'aux particuliers (remise en main propre ou livraison)', v.en_ligne && 'en ligne', v.marches && 'sur les marchés ou salons', v.boutiques && 'à des boutiques ou revendeurs'].filter(Boolean);
+  d.art_ventes_aff = joinFr(d.art_ventes) || 'aux particuliers';
+  d.art_stockage_label = { placard: 'un placard ou une étagère réservé à l’activité, dans le logement', cave: 'une cave ou un local au sous-sol', local: 'un local de stockage dédié' }[a.stockage] || 'un lieu de stockage réservé à l’activité';
+  d.art_lieu_label = a.domicile ? 'la cuisine du domicile de l’exploitant' : 'un local professionnel dédié';
+  d.art_aff_temp = a.cuisson_temp ? `${a.cuisson_temp} °C` : 'la température de la recette';
+  a.cuisson_duree_aff = nonEmpty(a.cuisson_duree) ? `, pendant ${a.cuisson_duree} environ` : '';
+}
+
 const nonEmpty = (v) => v != null && String(v).trim() !== '';
+const pers = (p) => (p && (p.prenom || p.nom) ? [p.prenom, p.nom].filter(nonEmpty).join(' ') : null);
 const n = (v) => Number(v) || 0;
 
 export function derive(r, now = new Date()) {
@@ -106,7 +146,8 @@ export function derive(r, now = new Date()) {
   d.has.eau_privee = d.eau === 'privee';
   d.has.labo = nonEmpty((d.labo || {}).nom);
   d.has.linge_presta = d.linge === 'prestataire';
-  d.type_label = d.activite.type === 'rapide' ? 'restauration rapide' : 'restauration traditionnelle';
+  d.artisan = d.activite.type === 'artisan';
+  d.type_label = d.activite.type === 'rapide' ? 'restauration rapide' : d.artisan ? 'fabrication artisanale à domicile' : 'restauration traditionnelle';
   d.modes_distribution = [d.activite.sur_place && 'sur place', d.activite.emporter && 'à emporter', d.activite.livraison && 'en livraison'].filter(Boolean);
   d.gammes_liste = [1, 2, 3, 4, 5, 6].filter((k) => d.gammes['g' + k]).map((k) => `${k}${k === 1 ? 're' : 'e'} gamme`);
   d.couverts_total = n(d.activite.couverts_midi) + n(d.activite.couverts_soir) || '';
@@ -166,6 +207,7 @@ export function derive(r, now = new Date()) {
     lignes: [...zoneSurf(z.key), ...(['local_poubelles', 'reception'].includes(z.key) ? SURF.commun.slice(0, 1) : SURF.commun)].map(([surface, methode, frequence]) => ({ surface, methode, frequence })),
   }));
   d.plan_nettoyage.push({ zone: 'Salle de restaurant', lignes: [['Tables, chaises', 'Nettoyage (lavette à usage unique ou lavée chaque jour)', 'Après chaque service'], ['Sols', 'Balayage humide, lavage', 'Chaque jour'], ['Cartes, menus, poignées', 'Nettoyage et désinfection', 'Chaque jour']].map(([surface, methode, frequence]) => ({ surface, methode, frequence })) });
-  d.analyses_freq_label = { 1: 'une fois par an', 2: 'deux fois par an', 4: 'quatre fois par an' }[d.labo_freq || 2] || 'deux fois par an';
+  if (d.artisan) deriveArtisan(d);
+  d.analyses_freq_label ={ 1: 'une fois par an', 2: 'deux fois par an', 4: 'quatre fois par an' }[d.labo_freq || 2] || 'deux fois par an';
   return d;
 }
