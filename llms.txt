@@ -32,7 +32,8 @@ Every page of the site has an English version at the same address followed by en
 
 ## Tarifs
 
-- Missions de conseil (audit, ouverture, conception, rentabilité, foncières) : sur mesure, sur devis après un premier échange.
+- Conception de cuisine professionnelle (forfait plans techniques) : à partir de 1 500 € HT pour la cuisine, le bar et les comptoirs (cuisine jusqu'à 100 m², au-delà sur devis) : relevé sur place ou plans existants, plan d'implantation coté, plans de réservations plomberie et électricité, tableau de puissances et de fluides, fichier des besoins en équipements, mise en relation avec des cuisinistes partenaires et suivi jusqu'à l'installation. Déplacement inclus partout en France, sans engagement auprès d'un cuisiniste : https://www.chrconsulting.fr/conception-cuisine-professionnelle/
+- Missions de conseil (audit, ouverture, rentabilité, foncières) : sur mesure, sur devis après un premier échange.
 - Rendez-vous expert : 1 heure en visio avec Florian Poirson, 150 € TTC, réservation en ligne sur https://www.chrconsulting.fr/#rdv-expert
 - Diagnostic ratios : gratuit ; modèle Excel de calcul des ratios : gratuit.
 - Générateur de plan de maîtrise sanitaire : 50 € HT (60 € TTC) par établissement.
