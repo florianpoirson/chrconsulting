@@ -97,3 +97,12 @@
 .tr-next{margin-top:1.2rem;font-size:.85rem;color:var(--gris)}
 @media(max-width:900px){.tr-list{grid-template-columns:1fr}.tr-figure{grid-template-columns:1fr;grid-template-areas:"k" "n" "p"}}
 .mag-hero .mag-hero-trends{margin-top:1.4rem;font-size:.98rem}.mag-hero .mag-hero-trends a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.tr-archive{margin-top:2.8rem;border-top:1px solid var(--ligne);padding-top:1.8rem}
+.tr-archive>summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.2vw,1.4rem);color:var(--marine);display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem}
+.tr-archive>summary::-webkit-details-marker{display:none}
+.tr-archive>summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-weight:400;color:var(--azur)}
+.tr-archive[open]>summary::after{content:"−"}
+.tr-archive>summary .k{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--azur)}
+.tr-archive-body>.tr-num{margin-top:.6rem}
+.tr-archive .tr-src-t{font-weight:600;color:var(--marine)}
+.tr-head .lead+.lead{margin-top:.8rem}
