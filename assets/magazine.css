@@ -97,3 +97,14 @@
 .tr-next{margin-top:1.2rem;font-size:.85rem;color:var(--gris)}
 @media(max-width:900px){.tr-list{grid-template-columns:1fr}.tr-figure{grid-template-columns:1fr;grid-template-areas:"k" "n" "p"}}
 .mag-hero .mag-hero-trends{margin-top:1.4rem;font-size:.98rem}.mag-hero .mag-hero-trends a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+/* Numéros précédents */
+.mag-past{background:var(--ciel-2,#F4F8FF);padding:0 0 clamp(3rem,6vw,5rem)}
+.mag-past .past-h{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.4vw,1.6rem);color:var(--marine);margin:0 0 1.2rem}
+.past-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:1.4rem}
+.past{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:1rem;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.past:hover{transform:translateY(-3px)}
+.past img{width:100%;height:auto;aspect-ratio:210/297;object-fit:cover;border-radius:4px;box-shadow:0 18px 36px -22px rgba(15,47,99,.55);margin-bottom:.5rem}
+.past .pn{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--azur)}
+.past .pt{font-size:.92rem;color:var(--marine);line-height:1.3}
+.past .pd{font-size:.78rem;color:var(--gris)}
