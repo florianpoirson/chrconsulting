@@ -46,46 +46,7 @@
  }
 }
 </script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "What is food cost in a restaurant?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Food cost is the ratio between the cost of raw materials (food and beverages) and revenue excluding VAT. It usually ranges from 28% to 32% for food alone depending on the type of venue, and is one of the first profitability levers of a restaurant."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What is prime cost?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Prime cost adds cost of goods and payroll, as a share of revenue. It is the key indicator in foodservice: the benchmark in France is 58% to 65% of revenue, with an alert above 68%, to protect profitability."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What is a good payroll ratio for a restaurant?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Payroll (wages and employer charges) represents 32% to 42% of revenue in France depending on the format. Above that, profitability deteriorates and the organisation needs rethinking."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How do you assess a restaurant's profitability?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Profitability is read through several ratios: food cost, payroll, prime cost, rent, gross margin and operating profit, each as a share of revenue. Our calculator assesses them instantly for your type of venue."
-   }
-  }
- ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is food cost in a restaurant?", "acceptedAnswer": {"@type": "Answer", "text": "Food cost is the ratio between the cost of raw materials (food and beverages) and revenue excluding VAT. It usually ranges from 28% to 32% for food alone depending on the type of venue, and is one of the first profitability levers of a restaurant."}}, {"@type": "Question", "name": "What is prime cost?", "acceptedAnswer": {"@type": "Answer", "text": "Prime cost adds cost of goods and payroll, as a share of revenue. It is the key indicator in foodservice: the benchmark in France is 58% to 65% of revenue, with an alert above 68%, to protect profitability."}}, {"@type": "Question", "name": "What is a good payroll ratio for a restaurant?", "acceptedAnswer": {"@type": "Answer", "text": "Payroll (wages and employer charges) represents 32% to 42% of revenue in France depending on the format. Above that, profitability deteriorates and the organisation needs rethinking."}}, {"@type": "Question", "name": "How do you assess a restaurant's profitability?", "acceptedAnswer": {"@type": "Answer", "text": "Profitability is read through several ratios: food cost, payroll, prime cost, rent, gross margin and operating profit, each as a share of revenue. Our calculator assesses them instantly for your type of venue."}}]}</script>
 <style>
 :root{
   --marine:#0F2F63;--marine-2:#143A78;--roi:#0042AE;--azur:#7890C0;--azur-clair:#9FB2D9;
@@ -350,6 +311,14 @@ footer{background:var(--marine);color:#fff;padding:4rem 0 2.5rem}
 .ped p strong{color:var(--encre);font-weight:600}
 .ped-note{margin-top:2rem;background:var(--ciel);border-left:3px solid var(--azur);border-radius:8px;padding:1.5rem 1.7rem}
 .ped-note p{color:var(--marine);font-size:1rem;line-height:1.65}
+.rfaq{max-width:860px;margin:3.4rem auto 0}
+.rfaq h2{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--marine);margin:0 0 1.2rem}
+.rfaq details{background:#fff;border:1px solid var(--ligne);border-radius:12px;margin-bottom:.6rem}
+.rfaq summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font-weight:500;color:var(--marine);display:flex;justify-content:space-between;gap:1rem}
+.rfaq summary::-webkit-details-marker{display:none}
+.rfaq summary::after{content:"+";color:var(--azur);font-weight:600}
+.rfaq details[open] summary::after{content:"\2212"}
+.rfaq p{padding:0 1.2rem 1.1rem;margin:0;color:var(--gris);line-height:1.7}
 .ratios-cta{background:linear-gradient(165deg,#143A78,#0F2F63);color:#fff;position:relative;overflow:hidden}
 .ratios-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 0%,rgba(120,144,192,.24),transparent 70%)}
 .ratios-cta .wrap{position:relative;z-index:2}
@@ -483,6 +452,8 @@ footer{background:var(--marine);color:#fff;padding:4rem 0 2.5rem}
       </div>
       <a class="btn btn-primary dark" href="/ratios/modele-ratios-restaurant-chr-consulting.xlsx" download>Download the Excel template <span class="arw">↓</span></a>
     </div>
+<div class="rfaq reveal" id="faq"><h2>Frequently asked questions</h2><details><summary>What is food cost in a restaurant?</summary><p>Food cost is the ratio between the cost of raw materials (food and beverages) and revenue excluding VAT. It usually ranges from 28% to 32% for food alone depending on the type of venue, and is one of the first profitability levers of a restaurant.</p></details><details><summary>What is prime cost?</summary><p>Prime cost adds cost of goods and payroll, as a share of revenue. It is the key indicator in foodservice: the benchmark in France is 58% to 65% of revenue, with an alert above 68%, to protect profitability.</p></details><details><summary>What is a good payroll ratio for a restaurant?</summary><p>Payroll (wages and employer charges) represents 32% to 42% of revenue in France depending on the format. Above that, profitability deteriorates and the organisation needs rethinking.</p></details><details><summary>How do you assess a restaurant's profitability?</summary><p>Profitability is read through several ratios: food cost, payroll, prime cost, rent, gross margin and operating profit, each as a share of revenue. Our calculator assesses them instantly for your type of venue.</p></details></div>
+
   </div>
 </section>
 
