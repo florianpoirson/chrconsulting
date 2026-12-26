@@ -307,4 +307,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/cabinet/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/cabinet/"/>
   </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/lexique-chr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/lexique-chr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/lexique-chr/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/lexique-chr/"/>
+  </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/lexique-chr/en.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/lexique-chr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/lexique-chr/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/lexique-chr/"/>
+  </url>
 </urlset>
