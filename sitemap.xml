@@ -201,7 +201,7 @@
   </url>
   <url>
     <loc>https://www.chrconsulting.fr/magazine/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/magazine/"/>
@@ -342,5 +342,23 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/etudes-de-cas/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
+  </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/magazine/masse-salariale-saison/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/magazine/saisonniers-recruter-loger-fideliser/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/magazine/ouvrir-toute-annee/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
