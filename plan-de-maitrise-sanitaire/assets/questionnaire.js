@@ -242,7 +242,7 @@ function render() {
     root.innerHTML = `<div class="qhead"><span class="calc-step-label">Étape ${step + 1} sur ${total()}</span><h3>${esc(s.title)}</h3><p>${esc(s.intro)}</p></div>
       <form class="qform" novalidate>${s.fields.map(field).join('')}</form>
       ${s.block && s.block() ? `<div class="verdict orange" role="alert">${esc(s.block())}</div>` : ''}
-      <div class="qnav">${step ? '<button type="button" class="qback" data-nav="-1">← Étape précédente</button>' : '<span></span>'}<button type="button" class="calc-wa" data-nav="1">${step === S().length - 1 ? 'Voir le récapitulatif' : 'Étape suivante'} →</button></div>`;
+      <div class="qnav">${step ? '<button type="button" class="qback" data-nav="-1">← Étape précédente</button>' : '<span></span>'}<button type="button" class="calc-wa" data-nav="1">${step === S().length - 1 ? 'Voir le récapitulatif' : 'Étape suivante'}</button></div>`;
   } else renderRecap();
 }
 
@@ -345,7 +345,7 @@ function payInfo() {
   if (codeAcces) return '<div class="qprice">Inclus</div><div class="qprice-ttc">dans votre accompagnement CHR Consulting</div><small>Aucun paiement · documents envoyés par e-mail</small>';
   return `<div class="qprice">${euros(PRIX.ht)} <span class="qprice-u">HT</span></div><div class="qprice-ttc">${euros(PRIX.ttc)} TTC <small>(dont TVA ${PRIX.tva}\u00a0% : ${euros(PRIX.montantTVA)})</small></div><small>Paiement sécurisé par Stripe · facture envoyée par e-mail</small>`;
 }
-const boutonTexte = () => (CFG.essai ? 'Générer mes documents (essai, sans paiement)' : codeAcces ? 'Générer mon PMS →' : 'Payer et recevoir mon PMS →');
+const boutonTexte = () => (CFG.essai ? 'Générer mes documents (essai, sans paiement)' : codeAcces ? 'Générer mon PMS' : 'Payer et recevoir mon PMS');
 function majCode(v) {
   codeAcces = String(v || '').trim().toUpperCase();
   const info = $('#q-pay-info'); if (info) info.innerHTML = payInfo();
