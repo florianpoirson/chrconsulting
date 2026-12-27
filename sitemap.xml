@@ -325,4 +325,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/lexique-chr/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/lexique-chr/"/>
   </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/etudes-de-cas/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/etudes-de-cas/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
+  </url>
+  <url>
+    <loc>https://www.chrconsulting.fr/etudes-de-cas/en.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chrconsulting.fr/etudes-de-cas/en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chrconsulting.fr/etudes-de-cas/"/>
+  </url>
 </urlset>
