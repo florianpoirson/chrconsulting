@@ -1,6 +1,6 @@
 # Cahier de tendances N° 2 · Posts du mercredi 6 janvier 2027
 
-À publier après la fusion de la demande de fusion (page en ligne sur chrconsulting.fr/magazine/#tendances).
+À publier après la fusion de la demande de fusion (page en ligne sur chrconsulting.fr/magazine/tendances-janvier-2027/, résumé sur la page Magazine).
 
 | Compte | Heure proposée | Format | Visuel |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Titre du document : « Cahier de tendances N° 2 · Moins, mais mieux. »
 > 04 · L'habitué plutôt que le buzz (Europe) : en Allemagne, 71 % des clients préfèrent aller ailleurs plutôt que de faire la queue.
 > 05 · Titres-restaurant : la réforme est votée (France). Fin du papier et usage le dimanche au 1er janvier 2028.
 >
-> Coûts, recettes, risques et sources : le cahier complet est sur chrconsulting.fr/magazine/#tendances
+> Coûts, recettes, risques et sources : le cahier complet est sur chrconsulting.fr/magazine/tendances-janvier-2027/
 >
 > Laquelle de ces cinq tendances allez-vous intégrer cette année ?
 >
@@ -55,7 +55,7 @@ Texte alternatif de la première image : « Couverture du cahier de tendances N�
 >
 > Notre cahier de tendances N° 2 est en ligne : cinq tendances des États-Unis, d'Europe et de France, avec ce que ça coûte, ce que ça rapporte et notre verdict d'exploitant. Au programme : le sans-alcool, les portions au choix, l'habitué plutôt que le buzz, la pression sur les coûts et la réforme des titres-restaurant.
 >
-> https://www.chrconsulting.fr/magazine/#tendances
+> https://www.chrconsulting.fr/magazine/tendances-janvier-2027/
 >
 > Laquelle vous concerne le plus en 2027 ?
 
@@ -67,5 +67,5 @@ Texte alternatif de la première image : « Couverture du cahier de tendances N�
 
 ## Après publication
 
-- Lien de la bio Instagram : vérifier qu'il pointe vers chrconsulting.fr/magazine/#tendances.
+- Lien de la bio Instagram : vérifier qu'il pointe vers chrconsulting.fr/magazine/tendances-janvier-2027/.
 - Story Instagram et Facebook (facultatif) : image 1 du carrousel, avec le lien vers la page.
